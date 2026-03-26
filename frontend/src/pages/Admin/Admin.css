@@ -1,0 +1,322 @@
+.admin-page {
+  min-height: calc(100vh - 140px);
+  padding: 40px 0;
+  animation: fadeIn 0.6s ease;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.admin-subtitle {
+  color: var(--darker-text);
+  margin-top: 5px;
+}
+
+.admin-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.admin-stats span {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: var(--dark-card);
+  border-radius: 12px;
+  padding: 5px;
+  border: 1px solid var(--dark-border);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 15px 20px;
+  background: transparent;
+  border: none;
+  color: var(--darker-text);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--neon-glow);
+}
+
+.tab-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bulk-actions-panel {
+  background: var(--dark-card);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  border: 1px solid var(--dark-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.5s ease;
+}
+
+.bulk-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--dark-text);
+  font-weight: 500;
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--dark-border);
+  border-radius: 4px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.checkbox-input:checked + .checkbox-custom {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+}
+
+.selected-count {
+  color: var(--primary);
+  font-weight: 600;
+  background: rgba(255, 107, 53, 0.1);
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+.bulk-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.bulk-delete-btn {
+  animation: pulse 2s infinite;
+}
+
+.admin-content {
+  animation: slideIn 0.6s ease;
+}
+
+.pending-jobs, .approved-jobs {
+  background: var(--dark-card);
+  border-radius: 16px;
+  padding: 30px;
+  border: 1px solid var(--dark-border);
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin-bottom: 15px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.admin-item:hover {
+  border-color: var(--primary);
+  transform: translateX(5px);
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.item-details p {
+  color: var(--darker-text);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.item-details .company {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+.item-details .salary {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.item-details .author {
+  color: var(--dark-text);
+  font-style: italic;
+}
+
+.item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.no-items {
+  text-align: center;
+  padding: 40px;
+  color: var(--darker-text);
+}
+
+.admin-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.admin-product-card {
+  background: var(--dark-card);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--dark-border);
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-product-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+}
+
+.product-select {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.product-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.admin-product-card .product-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.admin-product-card .product-info h3 {
+  color: var(--dark-text);
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.admin-product-card .product-price {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.admin-product-card .product-category {
+  background: rgba(0, 180, 216, 0.1);
+  color: var(--secondary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.product-actions {
+  margin-top: auto;
+}
+
+/* Модальные окна */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: var(--dark-card);
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--dark-border);
+  position: relative;
+  animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.modal .form-group {
+  margin-bottom: 20px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.form-actions .btn {
+  flex: 1;
+}
